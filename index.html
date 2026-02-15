@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emaan & Mateen - Our Love Story 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;600;800&family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #ff6b9d;
+            --secondary: #c44569;
+            --accent: #f8b500;
+            --dark: #2c3e50;
+            --light: #fff5f7;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--light);
+            overflow-x: hidden;
+            color: var(--dark);
+            padding-top: 80px;
+        }
+
+        /* Fixed Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            padding: 0 50px;
+            background: rgba(255,255,255,0.98);
+            backdrop-filter: blur(20px);
+            z-index: 10000;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            height: 60px;
+        }
+
+        .logo {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5em;
+            color: var(--primary);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+
+        nav.scrolled .logo {
+            font-size: 2em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1em;
+            transition: all 0.3s;
+            position: relative;
+            padding: 10px 0;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s;
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 30px;
+            height: 3px;
+            background: var(--primary);
+            transition: all 0.3s;
+            border-radius: 2px;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: calc(100vh - 80px);
+            min-height: 600px;
+            display: flex;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-half {
+            flex: 1;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            transition: flex 0.5s ease;
+        }
+
+        .hero-half:hover {
+            flex: 1.2;
+        }
+
+        .hero-left {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%);
+        }
+
+        .hero-right {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            clip-path: polygon(15% 0, 100% 0, 100% 100%, 0% 100%);
+            margin-left: -15%;
+        }
+
+        .profile-card {
+            background: rgba(255,255,255,0.95);
+            border-radius: 30px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 25px 80px rgba(0,0,0,0.3);
+            transform: translateY(0);
+            transition: all 0.3s;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-15px) scale(1.02);
+        }
+
+        .profile-img-left, .profile-img-right {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            object-fit: cover;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            border: 5px solid white;
+            transition: all 0.3s;
+        }
+
+        .profile-card:hover .profile-img-left,
+        .profile-card:hover .profile-img-right {
+            transform: scale(1.1);
+            border-color: var(--primary);
+        }
+
+        .profile-name {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3em;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .profile-role {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .heart-connector {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 100;
+            font-size: 5em;
+            animation: pulse-heart 2s infinite;
+            filter: drop-shadow(0 0 30px rgba(255,107,157,0.9));
+            cursor: pointer;
+            transition: all 0.3s;
+            background: white;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        .heart-connector:hover {
+            transform: translate(-50%, -50%) scale(1.2);
+        }
+
+        @keyframes pulse-heart {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.2); }
+        }
+
+        /* Gallery Section */
+        .gallery-section {
+            padding: 100px 20px;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: 'Great Vibes', cursive;
+            font-size: 4em;
+            color: var(--primary);
+            margin-bottom: 50px;
+        }
+
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            cursor: pointer;
+            height: 500px;
+            transition: all 0.5s;
+            background: #f0f0f0;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.15);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            padding: 40px 30px 30px;
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.4s;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        .gallery-date {
+            font-size: 0.9em;
+            color: var(--accent);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .gallery-caption {
+            font-size: 1.4em;
+            font-weight: 700;
+        }
+
+        /* Timeline Section */
+        .timeline-section {
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 60px;
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.6s;
+        }
+
+        .timeline-item.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+            transform: translateX(50px);
+        }
+
+        .timeline-item:nth-child(even).visible {
+            transform: translateX(0);
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            max-width: 380px;
+            position: relative;
+            margin: 0 30px;
+        }
+
+        .timeline-content::before {
+            content: '💕';
+            position: absolute;
+            top: 50%;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            box-shadow: 0 0 0 5px white;
+            z-index: 10;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -65px;
+            transform: translateY(-50%);
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -65px;
+            transform: translateY(-50%);
+        }
+
+        .timeline-date {
+            color: var(--primary);
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        /* Music Section */
+        .music-section {
+            padding: 100px 20px;
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            position: relative;
+        }
+
+        .music-player {
+            max-width: 600px;
+            margin: 50px auto;
+            background: rgba(255,255,255,0.1);
+            border-radius: 30px;
+            padding: 50px;
+            backdrop-filter: blur(20px);
+        }
+
+        .vinyl-container {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            margin: 0 auto 40px;
+        }
+
+        .vinyl-record {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: repeating-radial-gradient(#222 0, #222 2px, #111 3px, #111 4px);
+            position: relative;
+            animation: spin 4s linear infinite;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .vinyl-record::before {
+            content: '❤️';
+            font-size: 4em;
+        }
+
+        .vinyl-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: var(--dark);
+            border-radius: 50%;
+            border: 3px solid rgba(255,255,255,0.3);
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .music-info h3 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            color: var(--accent);
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .audio-player {
+            margin: 30px 0;
+            width: 100%;
+        }
+
+        .audio-player audio {
+            width: 100%;
+            height: 50px;
+            border-radius: 25px;
+        }
+
+        /* Message Section */
+        .message-section {
+            padding: 100px 20px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .love-letter {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.98);
+            color: var(--dark);
+            padding: 60px 50px;
+            border-radius: 30px;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.3);
+            font-family: 'Noto Nastaliq Urdu', serif;
+            line-height: 2.8;
+            font-size: 1.4em;
+            text-align: right;
+            position: relative;
+        }
+
+        .love-letter::before {
+            content: '💌';
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 5em;
+            background: white;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            border: 5px solid var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .footer-hearts {
+            font-size: 4em;
+            margin-bottom: 30px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 20000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .modal-content img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            max-height: 80vh;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 30px;
+            right: 40px;
+            color: white;
+            font-size: 3em;
+            cursor: pointer;
+            z-index: 20001;
+            background: rgba(0,0,0,0.5);
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Scroll to Top */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            z-index: 9999;
+        }
+
+        .scroll-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 0 20px;
+                height: 70px;
+            }
+
+            body {
+                padding-top: 70px;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: rgba(255,255,255,0.98);
+                flex-direction: column;
+                padding: 40px;
+                transition: left 0.3s;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .hero {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .hero-left, .hero-right {
+                clip-path: none;
+                margin: 0;
+                padding: 60px 20px;
+            }
+
+            .heart-connector {
+                top: 50%;
+                font-size: 3em;
+                width: 70px;
+                height: 70px;
+            }
+
+            .profile-img-left, .profile-img-right {
+                width: 150px;
+                height: 150px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item {
+                height: 400px;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(even) {
+                padding-left: 80px;
+                padding-right: 20px;
+                justify-content: flex-start;
+            }
+
+            .timeline-content::before,
+            .timeline-item:nth-child(even) .timeline-content::before {
+                left: -55px;
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="logo">Emaan & Mateen 💕</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" class="active">Home</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#timeline">Story</a></li>
+            <li><a href="#music">Our Song</a></li>
+            <li><a href="#letter">Letter</a></li>
+        </ul>
+        <div class="menu-toggle" id="menuToggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-half hero-left">
+            <div class="profile-card">
+                <!-- AAPKI PHOTO - LEFT SIDE -->
+                <img src="assets/me.jpeg" alt="Your Photo" class="profile-img-left">
+                
+                <h2 class="profile-name">Mateen</h2>
+                <p class="profile-role">The Lucky One 💘</p>
+                <p style="color: #666; font-style: italic;">"Tumhari mohabbat meri taqat hai"</p>
+            </div>
+        </div>
+        
+        <div class="heart-connector" onclick="showLove()">💕</div>
+        
+        <div class="hero-half hero-right">
+            <div class="profile-card">
+                <!-- EMAAN KI PHOTO - RIGHT SIDE -->
+                <img src="assets/eman.jpeg" alt="Emaan Photo" class="profile-img-right">
+                
+                <h2 class="profile-name">Emaan</h2>
+                <p class="profile-role">My Queen Mano 👑</p>
+                <p style="color: #666; font-style: italic;">"Meri jaan ka naam"</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <h2 class="section-title fade-in">Our Beautiful Moments 📸</h2>
+        <div class="gallery-container">
+            <div class="gallery-grid">
+                
+                <!-- GALLERY PHOTO 1 -->
+                <div class="gallery-item fade-in" onclick="openModal(this)">
+                    <img src="assets/1.jpeg" alt="Moment 1">
+                    <div class="gallery-overlay">
+                        <div class="gallery-date">PIC One 💫</div>
+                        <div class="gallery-caption"></div>
+                    </div>
+                </div>
+
+                <!-- GALLERY PHOTO 2 -->
+                <div class="gallery-item fade-in" onclick="openModal(this)">
+                    <img src="assets/2.jpeg" alt="Moment 2">
+                    <div class="gallery-overlay">
+                        <div class="gallery-date">PIC Two 🎉</div>
+                        <div class="gallery-caption"></div>
+                    </div>
+                </div>
+
+                <!-- GALLERY PHOTO 3 -->
+                <div class="gallery-item fade-in" onclick="openModal(this)">
+                    <img src="assets/3.jpeg" alt="Moment 3">
+                    <div class="gallery-overlay">
+                        <div class="gallery-date">PIC Three 🌆</div>
+                        <div class="gallery-caption"></div>
+                    </div>
+                </div>
+
+                <!-- GALLERY PHOTO 4 -->
+                <div class="gallery-item fade-in" onclick="openModal(this)">
+                    <img src="assets/4.jpeg" alt="Moment 4">
+                    <div class="gallery-overlay">
+                        <div class="gallery-date">PIC Four 🎁</div>
+                        <div class="gallery-caption"></div>
+                    </div>
+                </div>
+
+                <!-- GALLERY PHOTO 5 -->
+                <div class="gallery-item fade-in" onclick="openModal(this)">
+                    <img src="assets/5.jpeg" alt="Moment 5">
+                    <div class="gallery-overlay">
+                        <div class="gallery-date">PIC Five ☕</div>
+                        <div class="gallery-caption"></div>
+                    </div>
+                </div>
+
+                <!-- GALLERY PHOTO 6 -->
+                <div class="gallery-item fade-in" onclick="openModal(this)">
+                    <img src="assets/6.jpeg" alt="Moment 6">
+                    <div class="gallery-overlay">
+                        <div class="gallery-date">PIC SIX 🌍</div>
+                        <div class="gallery-caption"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section" id="timeline">
+        <h2 class="section-title fade-in">Our Love Story 💕</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">Pehli Mulaqat 💫</div>
+                    <p>Jab maine pehli baar Emaan (Mano) ko dekha, dil ne kaha "Yahi hai woh..."</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">Pehli Baat 💬</div>
+                    <p>Shuru hui ek khaas dosti jo aaj mohabbat ban gayi hai...</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">Pehli Date 🌹</div>
+                    <p>Woh pehli date jab waqt bas ruk sa gaya tha...</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">I Love You 💘</div>
+                    <p>Jab dil ki baat zubaan pe aayi aur Mano ne haan kaha...</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-content">
+                    <div class="timeline-date">Aaj aur Hamesha 💕</div>
+                    <p>Birthday par yeh wada ke saath rahenge hamesha...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Music Section -->
+    <section class="music-section" id="music">
+        <h2 class="section-title fade-in" style="color: white;">Our Special Song 🎵</h2>
+        <div class="music-player fade-in">
+            <div class="vinyl-container">
+                <div class="vinyl-record" id="vinyl">
+                    <div class="vinyl-center"></div>
+                </div>
+            </div>
+            <div class="music-info">
+                <h3>"Tum Hi Ho"</h3>
+                <p style="opacity: 0.8; font-size: 1.1em;">Aashiqui 2 | Arijit Singh</p>
+            </div>
+            
+            <!-- AUDIO PLAYER - Yahan apni song file lagao -->
+            <div class="audio-player">
+                <audio controls id="audioPlayer">
+                    <source src="/assets/Tum Hi Ho (Aashiqui 2)-(Mr-Jat.in).mp3" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+
+            <p style="margin-top: 20px; font-style: italic; opacity: 0.9; font-size: 1.2em;">
+                "Meri aashiqui ab tum hi ho..."
+            </p>
+        </div>
+    </section>
+
+    <!-- Message Section -->
+    <section class="message-section" id="letter">
+        <h2 class="section-title fade-in" style="color: white;">Meri Jaan Ke Liye 💌</h2>
+        <div class="love-letter fade-in">
+            <p style="margin-bottom: 30px; font-weight: bold; color: var(--primary);">
+                Pyari Emaan (Mano),
+            </p>
+            <p>
+                Yeh khat tumhare liye mere dil ke sabse gehre kone se likha ja raha hai. 
+                Jab se tum meri zindagi mein aayi ho, har din Eid ki tarah lagta hai. 
+                Tumhari muskurahat meri subah ki pehli kiran hai, aur tumhari yaadein 
+                meri raaton ka sukoon hain.
+            </p>
+            <p style="margin-top: 25px;">
+                Is khaas din par, main bas yahi kehna chahta hoon ke tum meri zindagi 
+                ka sabse khoobsurat hissa ho. Tumhare bina meri duniya adhoori hai. 
+                Main hamesha tumhari khushi ke liye kuch bhi karne ko taiyaar hoon.
+            </p>
+            <p style="margin-top: 25px;">
+                Happy Birthday meri jaan! Allah tumhe hamesha khush rakhe, 
+                tumhari har dua qubool ho. Main hamesha tumhare saath hoon, 
+                chahe jo bhi ho.
+            </p>
+            <p style="margin-top: 40px; font-weight: bold; color: var(--primary);">
+                Tumhara hi,<br>
+                Tumhara pyar 💕
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-hearts">💕 ❤️ 💕</div>
+        <h2 style="font-family: 'Great Vibes', cursive; font-size: 3em; margin-bottom: 20px;">
+            Emaan & You
+        </h2>
+        <p style="font-size: 1.2em;">Forever Together | Happy Birthday Mano 🎂</p>
+        <p style="margin-top: 20px; opacity: 0.8;">
+            Made with 💕 on 16 February 2026
+        </p>
+    </footer>
+
+    <!-- Image Modal -->
+    <div class="modal" id="imageModal" onclick="closeModal()">
+        <span class="modal-close">&times;</span>
+        <div class="modal-content">
+            <img id="modalImg" src="" alt="Full size">
+        </div>
+    </div>
+
+    <!-- Scroll to Top -->
+    <div class="scroll-top" id="scrollTop" onclick="scrollToTop()">↑</div>
+
+    <script>
+        // Sticky Navigation
+        const navbar = document.getElementById('navbar');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const sections = document.querySelectorAll('section');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').slice(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+
+            const scrollTop = document.getElementById('scrollTop');
+            if (window.scrollY > 500) {
+                scrollTop.classList.add('visible');
+            } else {
+                scrollTop.classList.remove('visible');
+            }
+        });
+
+        // Mobile Menu
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinksContainer = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinksContainer.classList.toggle('active');
+        });
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navLinksContainer.classList.remove('active');
+            });
+        });
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        const timelineObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.2 });
+
+        document.querySelectorAll('.timeline-item').forEach(el => timelineObserver.observe(el));
+
+        // Modal
+        function openModal(element) {
+            const img = element.querySelector('img');
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImg');
+            
+            if (img && img.src) {
+                modalImg.src = img.src;
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Heart effect
+        function showLove() {
+            const hearts = ['💕', '💖', '💗', '💝', '💘', '❤️', '💓'];
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.position = 'fixed';
+                    heart.style.left = '50%';
+                    heart.style.top = '50%';
+                    heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.zIndex = '99999';
+                    heart.style.transition = 'all 2s ease-out';
+                    document.body.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        const angle = (Math.random() * Math.PI * 2);
+                        const distance = 300 + Math.random() * 400;
+                        heart.style.transform = `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px) scale(0)`;
+                        heart.style.opacity = '0';
+                    }, 100);
+                    
+                    setTimeout(() => heart.remove(), 2100);
+                }, i * 80);
+            }
+        }
+
+        // Scroll to top
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ 
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Audio player with vinyl animation
+        const audioPlayer = document.getElementById('audioPlayer');
+        const vinyl = document.getElementById('vinyl');
+
+        if (audioPlayer) {
+            audioPlayer.addEventListener('play', () => {
+                vinyl.style.animationPlayState = 'running';
+            });
+
+            audioPlayer.addEventListener('pause', () => {
+                vinyl.style.animationPlayState = 'paused';
+            });
+
+            vinyl.style.animationPlayState = 'paused';
+        }
+    </script>
+</body>
+</html>
